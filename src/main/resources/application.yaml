@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: venn-task
+  r2dbc:
+    url: r2dbc:h2:mem:///venndb?options=DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+payment:
+  daily-max-loads-count: ${DAILY_MAX_LOADS_COUNT:3}
+  daily-maximum-load-amount: ${DAILY_MAXIMUM_LOAD_AMOUNT:5000}
+  weekly-maximum-load-amount: ${WEEKLY_MAXIMUM_LOAD_AMOUNT:20000}
